@@ -624,22 +624,86 @@ body.laser-on, body.laser-on * { cursor: none !important; }
 .my-b .now small { display: block; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: #2f7d52; }
 .my-b .src { font-size: 13px; color: var(--muted); }
 /* ===== 36_final.html ===== */
-.fi-g { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.fi-c { display: flex; flex-direction: column; gap: 14px; padding: 24px 28px; }
-.fi-top { display: flex; align-items: center; gap: 18px; }
-.fi-ring { position: relative; flex: none; width: 92px; height: 92px; }
+#s-final .main { top: 214px; bottom: 70px; gap: 16px; }
+.fi-g { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.fi-c { display: flex; flex-direction: column; gap: 18px; padding: 24px 24px 18px; overflow: hidden;
+        transition: transform .5s var(--ease), border-color .45s, box-shadow .5s, opacity .45s; }
+.fi-c::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--accent);
+                transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform .7s var(--ease); }
+.fi-c:not(.has-any):not(.active) { border-color: var(--soft2); box-shadow: 0 4px 14px rgba(14, 36, 64, .03); }
+.fi-c.active { border-color: rgba(242, 107, 33, .45); box-shadow: 0 18px 42px rgba(14, 36, 64, .11); transform: translateY(-4px); }
+.fi-c.done { border-color: var(--line); box-shadow: 0 12px 30px rgba(14, 36, 64, .07); transform: none; }
+.fi-top { display: flex; align-items: center; gap: 16px; cursor: pointer; border-radius: 12px; padding: 2px; transition: opacity .35s; }
+.fi-c:not(.has-any):not(.active) .fi-top { opacity: .7; }
+.fi-top:hover { opacity: 1; }
+.fi-ring { position: relative; flex: none; width: 88px; height: 88px; transition: transform .45s var(--ease); }
+.fi-c.done .fi-ring { animation: fi-ring-pop .55s var(--ease); }
+@keyframes fi-ring-pop { 0% { transform: scale(1); } 45% { transform: scale(1.08); } 100% { transform: scale(1); } }
 .fi-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.fi-ring circle { fill: none; stroke-width: 9; }
+.fi-ring circle { fill: none; stroke-width: 8.5; }
 .fi-ring .bg { stroke: var(--soft2); }
-.fi-ring .fg { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 251.3; stroke-dashoffset: 251.3; transition: stroke-dashoffset .9s var(--ease); }
-.fi-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 38px; color: var(--ink); }
-.fi-c h3 { font-size: 32px; line-height: 1.15; }
-.fi-c ul { flex: 1; list-style: none; display: flex; flex-direction: column; justify-content: space-evenly; gap: 8px; }
-.fi-c li { display: grid; grid-template-columns: 34px 1fr; align-items: start; gap: 12px; font-size: 20px; line-height: 1.35; color: var(--text); opacity: .25; transition: opacity .4s; }
-.fi-c li i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--soft2); font-style: normal; font-size: 17px; font-weight: 800; color: #fff; transition: background .4s; }
-.fi-c li.on { opacity: 1; }
-.fi-c li.on i { background: var(--green); }
-.fi-c .ref { font-size: 15px; font-weight: 700; color: var(--muted); }
+.fi-ring .fg { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 251.33; stroke-dashoffset: 251.33;
+               transition: stroke-dashoffset .75s var(--ease); }
+.fi-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 36px; color: var(--ink); }
+.fi-hd { min-width: 0; }
+.fi-k { display: block; font-size: 14px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.fi-c h3 { font-size: 34px; line-height: 1.12; color: var(--ink); }
+.fi-list { flex: 1; min-height: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.fi-it { position: relative; flex: 1; display: grid; grid-template-columns: 42px 1fr; align-items: center; gap: 15px;
+         padding: 16px 18px; border-radius: 14px; background: #f6f9fd; border: 2px dashed #d3dfee; cursor: pointer; overflow: hidden;
+         transition: background .35s, border-color .35s, box-shadow .35s, transform .3s var(--ease); }
+.fi-it.just { animation: fi-tile-in .52s cubic-bezier(.22, 1.18, .36, 1); }
+@keyframes fi-tile-in { 0% { transform: translateY(10px) scale(.97); } 60% { transform: translateY(-2px) scale(1.012); } 100% { transform: none; } }
+.fi-it::before { content: ''; position: absolute; left: 75px; right: 34px; top: 50%; height: 14px; margin-top: -7px; border-radius: 7px;
+                 background: linear-gradient(90deg, rgba(159, 182, 211, .24) 0 58%, transparent 58% 64%, rgba(159, 182, 211, .14) 64% 88%, transparent 88%);
+                 transition: opacity .25s; pointer-events: none; }
+.fi-it.rev::before { opacity: 0; }
+.fi-it::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, .85) 50%, transparent 80%);
+                transform: translateX(-120%); pointer-events: none; }
+.fi-it.just::after { animation: fi-sheen .75s var(--ease); }
+@keyframes fi-sheen { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
+.fi-it.rev { background: var(--soft); border: 2px solid var(--soft2); }
+.fi-it.rev.on { background: #fff; border-color: var(--line); box-shadow: 0 6px 18px rgba(14, 36, 64, .05); }
+.fi-it:hover { transform: translateX(4px); border-color: rgba(242, 107, 33, .6); box-shadow: 0 8px 20px rgba(14, 36, 64, .08); }
+.fi-it.rev.on:hover { border-color: #9fb6d3; box-shadow: 0 10px 24px rgba(14, 36, 64, .09); }
+.fi-chk { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+          background: #fff; border: 2.5px dashed #bfd0e4; transition: background .35s, border-color .35s, transform .35s var(--ease); }
+.fi-chk::before { content: '+'; position: absolute; font-size: 22px; font-weight: 700; line-height: 1; color: #b2c5dc; transition: opacity .2s, transform .25s; }
+.fi-it.rev .fi-chk { border-style: solid; border-color: #9fb6d3; }
+.fi-it.rev .fi-chk::before { opacity: 0; transform: scale(.4) rotate(90deg); }
+.fi-it.rev.on .fi-chk { background: var(--green); border-color: var(--green); }
+.fi-it.just .fi-chk { animation: fi-pop .48s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes fi-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.fi-chk::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--green); opacity: 0; pointer-events: none; }
+.fi-it.just .fi-chk::after { animation: fi-rip .65s var(--ease); }
+@keyframes fi-rip { 0% { opacity: .6; transform: scale(.85); } 100% { opacity: 0; transform: scale(1.7); } }
+.fi-chk svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.fi-chk path { stroke-dasharray: 26; stroke-dashoffset: 26; transition: stroke-dashoffset .4s var(--ease) .1s; }
+.fi-it.rev.on .fi-chk path { stroke-dashoffset: 0; }
+.fi-tx { min-width: 0; opacity: 0; transform: translateX(-22px) scale(.97);
+         transition: opacity .45s ease, transform .5s cubic-bezier(.22, 1.15, .36, 1); }
+.fi-it.rev .fi-tx { opacity: .65; transform: none; }
+.fi-it.rev.on .fi-tx { opacity: 1; transform: none; }
+.fi-tx b { display: block; font-size: 22.5px; line-height: 1.24; font-weight: 800; color: var(--navy); transition: color .3s; }
+.fi-it.rev.on .fi-tx b { color: var(--ink); }
+.fi-tx p { margin-top: 6px; font-size: 17px; line-height: 1.36; font-weight: 600; color: var(--muted); }
+.fi-ft { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 2px solid var(--soft); }
+.fi-c .ref { font-size: 15.5px; font-weight: 700; color: var(--muted); }
+.fi-cnt { flex: none; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; padding: 4px 11px; border-radius: 999px;
+          color: var(--muted); background: var(--soft); transition: background .35s, color .35s; }
+.fi-c.done .fi-cnt { color: var(--navy); background: var(--soft2); }
+/* Лаконічний прогрес-бар під картками */
+.fi-prog { display: flex; align-items: center; gap: 16px; }
+.fi-track { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.fi-sg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.fi-sg i { position: relative; height: 10px; border-radius: 5px; background: var(--soft2); overflow: hidden; cursor: pointer;
+           transition: background .25s; }
+.fi-sg i:hover { background: #cbd8e8; }
+.fi-sg i::after { content: ''; position: absolute; inset: 0; border-radius: 5px; background: var(--accent);
+                  transform-origin: left; transform: scaleX(0); transition: transform .5s var(--ease); }
+.fi-sg i.on::after { transform: scaleX(1); }
+.fi-score { flex: none; min-width: 54px; text-align: right; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; color: #9aa7b8; }
+.fi-score b { color: var(--ink); }
 .fi-end { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; padding: 18px 30px; border-radius: 16px; background: var(--ink); }
 .fi-end .thx { font-size: 40px; font-weight: 800; color: #fff; }
 .fi-end .thx span { color: var(--accent); }
@@ -1589,19 +1653,84 @@ body.laser-on, body.laser-on * { cursor: none !important; }
   <div class="foot">Кроки презентації перевертають стовпці; картку можна перевернути й кліком · джерела — на звороті карток</div>
 </section>
 <!-- 23 final -->
-<section class="sl" id="s-final" data-block="6" data-t="50">
-  <header class="hd"><div class="kick">Підсумок</div><h2 class="ttl">Три запитання перед кожним запитом</h2></header>
+<section class="sl" id="s-final" data-block="6" data-max="3" data-t="50">
+  <header class="hd"><div class="kick">Підсумок · чекліст перед стартом</div><h2 class="ttl">Три запитання перед кожним запитом</h2></header>
   <div class="main flex">
     <div class="stage"><div class="fi-g">
-      <div class="card fi-c" data-step="1"><div class="fi-top"><div class="fi-ring"><svg viewBox="0 0 92 92"><circle class="bg" cx="46" cy="46" r="40"/><circle class="fg" cx="46" cy="46" r="40"/></svg><b>1</b></div><h3>Що саме я хочу отримати?</h3></div>
-        <ul><li><i>✓</i>Мета, аудиторія й обмеження</li><li><i>✓</i>Формат відповіді — явно</li><li><i>✓</i>Критерії «готово», без повторів і суперечностей</li></ul><div class="ref">Блоки «Постановка» і «Формулювання»</div></div>
-      <div class="card fi-c" data-step="2"><div class="fi-top"><div class="fi-ring"><svg viewBox="0 0 92 92"><circle class="bg" cx="46" cy="46" r="40"/><circle class="fg" cx="46" cy="46" r="40"/></svg><b>2</b></div><h3>Що модель має бачити?</h3></div>
-        <ul><li><i>✓</i>Лише потрібні матеріали — над запитанням</li><li><i>✓</i>Усі вимоги — в першому повідомленні</li><li><i>✓</i>Нове завдання — новий чат</li></ul><div class="ref">Блок «Контекст»</div></div>
-      <div class="card fi-c" data-step="3"><div class="fi-top"><div class="fi-ring"><svg viewBox="0 0 92 92"><circle class="bg" cx="46" cy="46" r="40"/><circle class="fg" cx="46" cy="46" r="40"/></svg><b>3</b></div><h3>Як я вестиму роботу?</h3></div>
-        <ul><li><i>✓</i>Невідоме — нехай модель розпитає</li><li><i>✓</i>Складне — етапами</li><li><i>✓</i>Збилося — підсумок і новий чат</li></ul><div class="ref">Блоки «Контекст» і «Процес»</div></div>
+      <div class="card fi-c" data-card="0">
+        <div class="fi-top" role="button" tabindex="0" title="Клікніть, щоб перемкнути всі пункти блоку">
+          <div class="fi-ring"><svg viewBox="0 0 92 92"><circle class="bg" cx="46" cy="46" r="40"/><circle class="fg" cx="46" cy="46" r="40"/></svg><b>1</b></div>
+          <div class="fi-hd"><span class="fi-k">Що на виході</span><h3>Що саме я хочу отримати?</h3></div>
+        </div>
+        <ul class="fi-list">
+          <li class="fi-it" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="fi-chk"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7.5"/></svg></span>
+            <div class="fi-tx"><b>Мета, аудиторія й обмеження</b><p>Тест колеги без контексту</p></div>
+          </li>
+          <li class="fi-it" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="fi-chk"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7.5"/></svg></span>
+            <div class="fi-tx"><b>Формат відповіді — явно</b><p>Таблиця, список, обсяг, мова</p></div>
+          </li>
+          <li class="fi-it" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="fi-chk"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7.5"/></svg></span>
+            <div class="fi-tx"><b>Критерії «готово», без зайвого</b><p>Без повторів і суперечностей</p></div>
+          </li>
+        </ul>
+        <div class="fi-ft"><span class="ref">Блоки «Постановка» і «Формулювання»</span><span class="fi-cnt">0 / 3</span></div>
+      </div>
+      <div class="card fi-c" data-card="1">
+        <div class="fi-top" role="button" tabindex="0" title="Клікніть, щоб перемкнути всі пункти блоку">
+          <div class="fi-ring"><svg viewBox="0 0 92 92"><circle class="bg" cx="46" cy="46" r="40"/><circle class="fg" cx="46" cy="46" r="40"/></svg><b>2</b></div>
+          <div class="fi-hd"><span class="fi-k">Що на вході</span><h3>Що модель має бачити?</h3></div>
+        </div>
+        <ul class="fi-list">
+          <li class="fi-it" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="fi-chk"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7.5"/></svg></span>
+            <div class="fi-tx"><b>Потрібні матеріали — над запитанням</b><p>У тегах &lt;документ&gt;, без шуму</p></div>
+          </li>
+          <li class="fi-it" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="fi-chk"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7.5"/></svg></span>
+            <div class="fi-tx"><b>Усі вимоги — в першому повідомленні</b><p>Вимоги частинами = −39 % якості</p></div>
+          </li>
+          <li class="fi-it" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="fi-chk"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7.5"/></svg></span>
+            <div class="fi-tx"><b>Нове завдання — новий чат</b><p>Інші теми розсіюють увагу</p></div>
+          </li>
+        </ul>
+        <div class="fi-ft"><span class="ref">Блок «Контекст»</span><span class="fi-cnt">0 / 3</span></div>
+      </div>
+      <div class="card fi-c" data-card="2">
+        <div class="fi-top" role="button" tabindex="0" title="Клікніть, щоб перемкнути всі пункти блоку">
+          <div class="fi-ring"><svg viewBox="0 0 92 92"><circle class="bg" cx="46" cy="46" r="40"/><circle class="fg" cx="46" cy="46" r="40"/></svg><b>3</b></div>
+          <div class="fi-hd"><span class="fi-k">Як вести діалог</span><h3>Як я вестиму роботу?</h3></div>
+        </div>
+        <ul class="fi-list">
+          <li class="fi-it" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="fi-chk"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7.5"/></svg></span>
+            <div class="fi-tx"><b>Невідоме — нехай модель розпитає</b><p>Інтерв’ю до ТЗ → новий чат</p></div>
+          </li>
+          <li class="fi-it" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="fi-chk"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7.5"/></svg></span>
+            <div class="fi-tx"><b>Складне — етапами</b><p>Структура → розділи → зведення</p></div>
+          </li>
+          <li class="fi-it" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="fi-chk"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7.5"/></svg></span>
+            <div class="fi-tx"><b>Збилося — підсумок і новий чат</b><p>2 невдалі правки — перезапуск</p></div>
+          </li>
+        </ul>
+        <div class="fi-ft"><span class="ref">Блоки «Контекст» і «Процес»</span><span class="fi-cnt">0 / 3</span></div>
+      </div>
     </div></div>
+    <div class="fi-prog" aria-label="Прогрес чекліста">
+      <div class="fi-track">
+        <div class="fi-sg"><i></i><i></i><i></i></div>
+        <div class="fi-sg"><i></i><i></i><i></i></div>
+        <div class="fi-sg"><i></i><i></i><i></i></div>
+      </div>
+      <span class="fi-score"><b>0</b> / 9</span>
+    </div>
   </div>
-  <div class="foot">Запитання узагальнюють рекомендації курсу · шаблон запиту — на слайді 21</div>
+  <div class="foot">Кроки презентації розкривають картки по черзі · клік по пункту або заголовку перемикає галочки · шаблон запиту — на слайді 21</div>
 </section>
 <!-- 24 thanks -->
 <section class="sl s-thx" id="s-thanks" data-t="50">
@@ -2303,27 +2432,212 @@ const M = [
 const g = $('.my-g', slide);
 g.innerHTML = M.map(([o, d, n, s], i) => `<div class="my-c"><div class="my-in"><div class="my-f"><span class="n">Поширена порада ${i + 1}</span><q>${o}</q><span class="hint"><i>↻</i>що показують дані</span></div><div class="my-b"><span class="old">${o}</span><p>${d}</p><div class="now"><small>Актуальна практика</small>${n}</div><span class="src">${s}</span></div></div></div>`).join('');
 const cs = $$('.my-c', slide);
-cs.forEach((c) => c.addEventListener('click', (e) => { e.stopPropagation(); c.classList.toggle('flip'); }));
+let prevK = -1;
+function syncStep() {
+  if (!isCur(slide)) return;
+  let prefix = 0;
+  while (prefix < 4 && cs[prefix].classList.contains('flip') && cs[prefix + 4].classList.contains('flip')) prefix += 1;
+  if (prefix > step) {
+    step = prefix;
+    prevK = step;
+    slide.dataset.k = step;
+    update();
+  }
+}
+cs.forEach((c) => c.addEventListener('click', (e) => {
+  e.stopPropagation();
+  c.classList.toggle('flip');
+  syncStep();
+}));
 slide.dataset.max = 5;
 on(slide, 'step', (e) => {
   const k = e.detail.step;
-  cs.forEach((c, i) => { const col = i % 4; const want = col < k; if (e.detail.instant) c.classList.toggle('flip', want); else later(slide, (i >= 4 ? 180 : 0), () => c.classList.toggle('flip', want)); });
+  const forward = !e.detail.instant && prevK >= 0 && k > prevK;
+  prevK = k;
+  clearLater(slide);
+  cs.forEach((c, i) => {
+    const col = i % 4;
+    const want = col < k;
+    if (forward) {
+      if (want && !c.classList.contains('flip')) {
+        later(slide, (i >= 4 ? 180 : 0), () => { c.classList.add('flip'); syncStep(); });
+      }
+      return;
+    }
+    if (e.detail.instant) c.classList.toggle('flip', want);
+    else later(slide, (i >= 4 ? 180 : 0), () => c.classList.toggle('flip', want));
+  });
+  if (forward) syncStep();
 });
+on(slide, 'leave', () => { prevK = -1; });
 })();
 // ===== 36_final.html =====
 (() => {
 const slide = $('#s-final');
 const cards = $$('.fi-c', slide);
+const items = $$('.fi-it', slide);
+const segs = $$('.fi-sg i', slide);
+const scoreEl = $('.fi-score b', slide);
+const CIRC = 251.33;
+const cardTimers = new WeakMap();
+let prevK = -1;
+
+function clearCard(c) {
+  (cardTimers.get(c) || []).forEach(clearTimeout);
+  cardTimers.set(c, []);
+}
+function laterCard(c, ms, fn) {
+  const id = setTimeout(fn, ms);
+  if (!cardTimers.has(c)) cardTimers.set(c, []);
+  cardTimers.get(c).push(id);
+  return id;
+}
+
+function flash(li) {
+  clearTimeout(li._jt);
+  li.classList.remove('just');
+  void li.offsetWidth;
+  li.classList.add('just');
+  li._jt = setTimeout(() => li.classList.remove('just'), 820);
+}
+
+function setItem(li, rev, onState, animate) {
+  li.classList.toggle('rev', rev);
+  li.classList.toggle('on', rev && onState);
+  li.setAttribute('aria-checked', String(rev && onState));
+  if (animate && rev && onState) flash(li);
+  else if (!onState) li.classList.remove('just');
+}
+
+function cardDone(c) {
+  return !!c._wantAll || $$('.fi-it', c).every((l) => l.classList.contains('on'));
+}
+
+function syncStep() {
+  if (!isCur(slide)) return;
+  let prefix = 0;
+  while (prefix < cards.length && cardDone(cards[prefix])) prefix += 1;
+  if (prefix > step) {
+    step = prefix;
+    prevK = step;
+    slide.dataset.k = step;
+    update();
+  }
+}
+
+function syncUI(activeIdx = -1) {
+  let total = 0;
+  cards.forEach((c, ci) => {
+    const lis = $$('.fi-it', c);
+    const checked = lis.filter((l) => l.classList.contains('on')).length;
+    const revealed = lis.filter((l) => l.classList.contains('rev')).length;
+    const fg = $('.fg', c);
+    const cnt = $('.fi-cnt', c);
+    fg.style.strokeDashoffset = (CIRC * (1 - checked / lis.length)).toFixed(2);
+    c.style.setProperty('--p', (checked / lis.length).toFixed(3));
+    c.classList.toggle('done', checked === lis.length);
+    c.classList.toggle('has-any', revealed > 0);
+    c.classList.toggle('active', ci === activeIdx && checked < lis.length);
+    cnt.textContent = `${checked} / ${lis.length}`;
+    total += checked;
+  });
+  items.forEach((li, idx) => {
+    if (segs[idx]) segs[idx].classList.toggle('on', li.classList.contains('on'));
+  });
+  scoreEl.textContent = total;
+}
+
+function toggleOne(li) {
+  const c = li.closest('.fi-c');
+  clearCard(c);
+  c._wantAll = false;
+  const isRev = li.classList.contains('rev');
+  const nextOn = !isRev || !li.classList.contains('on');
+  setItem(li, true, nextOn, nextOn);
+  syncUI(-1);
+  syncStep();
+}
+
+items.forEach((li, idx) => {
+  li.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleOne(li);
+    li.blur();
+  });
+  li.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); toggleOne(li); }
+  });
+  if (segs[idx]) {
+    segs[idx].addEventListener('click', (e) => { e.stopPropagation(); toggleOne(li); });
+  }
+});
+
+cards.forEach((c) => {
+  const head = $('.fi-top', c);
+  const toggleCard = () => {
+    clearCard(c);
+    const lis = $$('.fi-it', c);
+    const allOn = lis.every((l) => l.classList.contains('on'));
+    if (allOn) {
+      c._wantAll = false;
+      lis.forEach((l) => setItem(l, true, false, false));
+      syncUI(-1);
+    } else {
+      c._wantAll = true;
+      const pending = lis.filter((l) => !l.classList.contains('on'));
+      pending.forEach((l, j) => laterCard(c, j * 160, () => {
+        setItem(l, true, true, true);
+        if (j === pending.length - 1) c._wantAll = false;
+        syncUI(-1);
+        syncStep();
+      }));
+      syncStep();
+    }
+  };
+  head.addEventListener('click', (e) => { e.stopPropagation(); toggleCard(); head.blur(); });
+  head.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); toggleCard(); } });
+});
+
 on(slide, 'step', (e) => {
   const k = e.detail.step;
+  const forward = !e.detail.instant && prevK >= 0 && k > prevK;
+  prevK = k;
+  clearLater(slide);
   cards.forEach((c, i) => {
-    const show = i < k;
-    const lis = $$('li', c);
-    const fg = $('.fg', c);
-    if (!show) { lis.forEach((l) => l.classList.remove('on')); fg.style.strokeDashoffset = 251.3; return; }
-    if (e.detail.instant || i < k - 1 || lis.every((l) => l.classList.contains('on'))) { lis.forEach((l) => l.classList.add('on')); fg.style.strokeDashoffset = 0; return; }
-    lis.forEach((l, j) => later(slide, 350 + j * 420, () => { l.classList.add('on'); fg.style.strokeDashoffset = 251.3 * (1 - (j + 1) / lis.length); }));
+    const lis = $$('.fi-it', c);
+    if (i >= k) {
+      if (!forward) {
+        clearCard(c);
+        c._wantAll = false;
+        lis.forEach((l) => setItem(l, false, false, false));
+      } else if (c._wantAll) {
+        clearCard(c);
+        c._wantAll = false;
+        lis.forEach((l) => setItem(l, true, true, false));
+      }
+      return;
+    }
+    clearCard(c);
+    c._wantAll = false;
+    const pending = lis.filter((l) => !l.classList.contains('on'));
+    if (e.detail.instant || i < k - 1 || !pending.length) {
+      lis.forEach((l) => setItem(l, true, true, false));
+      return;
+    }
+    pending.forEach((l, j) => later(slide, 120 + j * 340, () => {
+      setItem(l, true, true, true);
+      syncUI(i);
+      if (j === pending.length - 1) syncStep();
+    }));
   });
+  syncUI(k - 1);
+  if (forward) syncStep();
+});
+
+on(slide, 'leave', () => {
+  prevK = -1;
+  cards.forEach((c) => { clearCard(c); c._wantAll = false; });
+  items.forEach((l) => l.classList.remove('just'));
 });
 })();
 // ===== 24 thanks: слова курсу й «увага» до точки фокуса =====
